@@ -1,0 +1,172 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newcommand{\R}{\mathbb R}
+\newcommand{\U}{\mathcal U}
+\newcommand{\D}{D(\mathbf d)}
+\newcommand{\bu}{\mathbf d}
+\newcommand{\fix}{\mathrm{fix}}
+\newcommand{\ad}{\mathrm{ad}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\pagestyle{myheadings}
+\markright{\footnotesize A. POZNANSKI \hfill BATCHED CONTINUOUS MEASUREMENTS\qquad}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Sharp bounds for adaptive continuous\\[3pt] measurements with limited feedback rounds\par}
+\medskip
+Amos Poznanski\\[2pt]
+{\small Preprint $\cdot$ 16 December 2026}
+\end{center}
+\begin{abstract}
+Let $K$ be a compact metric space and let $S$ map $K$ continuously into a metric space. Suppose we measure $d_i$ continuous real functions in round $i$, chosen using the previous replies. We prove that $\prod_i(d_i+1)-1$ fixed continuous real measurements suffice to match the infimal worst-case reconstruction error. This universal count is sharp for every schedule. The proof combines a local stability argument for open covers with shifted grids in the reply space. It also gives an exact criterion for separating antipodes. For compact linear operators on Banach spaces the comparison holds on the closed unit ball. The result for scalar rounds thus treats the compact-operator case of a question of Ullrich. We distinguish the real-coordinate comparison from the classical product inequality for Urysohn width.
+\end{abstract}
+
+\section{The cost of restricting feedback}
+A continuous measurement is a continuous real function of the unknown input. Once the first replies are known, an adaptive procedure may use them to choose any new continuous measurements. This choice can depend discontinuously on the replies. Krieg, Novak and Ullrich \cite{KNU} showed how powerful such a model can be. Ullrich \cite{U} proved a matching logarithmic obstruction up to one reading for learning vectors in a ball to error below the radius. His Remark 9 asks for a direct comparison of adaptive and fixed errors for bounded linear operators on Banach spaces.
+
+We consider a schedule $\bu=(d_1,\ldots,d_r)$ of positive integers. A policy first observes a continuous map $f:K\to\R^{d_1}$, then uses a policy with the remaining schedule selected from the first reply. Each subsequent map is defined on all of $K$ at each fixed history. Only scalar readings are counted. There is no cost assigned to evaluating a function or selecting a continuation, and replies are exact. A decoder is any function of the complete transcript into the nonempty target metric space $Y$. Write $e^{\ad}_{\bu}(S,K)$ for the infimum over these procedures of the supremum distance to $S(x)$ on $K$, and $e^{\fix}_m(S,K)$ for the analogous quantity with one fixed map to $\R^m$. We take $K$ nonempty.
+
+\begin{theorem}\label{main}
+For every compact metric $K$, continuous $S:K\to Y$ and prescribed schedule,
+\[
+  e^{\fix}_{\D}(S,K)\le e^{\ad}_{\bu}(S,K),
+  \qquad \D=\prod_{i=1}^{r}(d_i+1)-1.
+\]
+No smaller nonnegative index works for all such $K,S,Y$.
+\end{theorem}
+
+\noindent
+The theorem compares optimal errors. A particular target may need fewer coordinates. Even when the adaptive error is zero, the statement alone only forces the fixed error infimum to be zero. A discontinuous transcript need never be reconstructed.
+
+For instance, three simultaneous measurements give index three. Splitting them into batches of two and one gives $(2+1)(1+1)-1=5$. With three successive replies the index is seven. Thus the number of readings alone does not determine the sharp comparison.
+
+\newpage
+\section{From local observations to fixed coordinates}
+Let $X$ be a metric space, $K\subset X$ compact and $\U$ a nonempty family of open subsets of $X$. Call a set acceptable if it lies in one member of $\U$. A policy on $X$ succeeds on $K$ when every transcript fiber restricted to $K$ is acceptable. The empty fiber is harmless. Allow the empty schedule, with $D(\varnothing)=0$.
+
+\begin{theorem}[Open objectives]\label{cover}
+If a policy with schedule $\bu$ succeeds on $K$, a continuous $F:X\to\R^{\D}$ has acceptable fibers on $K$.
+\end{theorem}
+
+\begin{proof}
+Induct on the length of the schedule. With no observations $K$ itself is acceptable. Otherwise let $d=d_1$, write $h$ for the index of the tail schedule, and let $f:X\to\R^d$ be the first map. For each reply $t$ the continuation succeeds on the compact set $K_t=K\cap f^{-1}(t)$. By induction there is a continuous $g_t:X\to\R^h$ whose fibers are acceptable on $K_t$. Working with an ambient space throughout keeps these maps defined on a common domain.
+
+\smallskip\noindent\textit{Stability.}
+For a fixed continuation $g$ put $P=(f,g)$. The bad joint values are exactly
+\[
+ B_g=\bigcap_{U\in\U} P(K\setminus U).
+\]
+Each image is compact, so the intersection is compact, including for an infinite family. The projection of $B_g$ onto $\R^d$ is compact. Its complement consists of those first replies above which all joint fibers are acceptable. Taking $g=g_t$ gives an open neighborhood $O_t$ of $t$. Choose $\delta>0$ so that every sup-norm ball of radius $\delta$ centered in $f(K)$ lies in some $O_t$, by compactness.
+
+\smallskip\noindent\textit{A choice of grid.}
+For $i=0,\ldots,d$ use the open cubes of side $\delta$ cut out by the coordinate walls
+\[
+ y_j/\delta\in\mathbb Z+i/(d+1),\qquad 1\le j\le d.
+\]
+Let $A_i$ be the union of the open cubes for grid $i$. Each coordinate can hit a wall of at most one grid. Consequently these $d+1$ sets cover the entire reply space. The finite shrinking lemma on $f(K)$ yields closed subsets $C_i\subset A_i$ that cover $f(K)$. They are closed also in $\R^d$ by compactness.
+
+\smallskip\noindent\textit{Reusing a block.}
+In each open cube $Q$ meeting $f(K)$ choose a point of the intersection. Every point in $Q$ is at distance strictly below $\delta$ from this point, so $Q\subset O_{t(Q)}$ for some $t(Q)$. Assign an arbitrary index to unused cubes. On the closed set $f^{-1}(C_i)$ use the map $x\mapsto g_{t(Q)}(x)$ where $Q$ is the unique cube of grid $i$ containing $f(x)$. The cube label is locally constant there, so this map is continuous. Tietze extension in each real coordinate gives a continuous block $G_i:X\to\R^h$.
+
+Measure $F=(f,G_0,\ldots,G_d)$. At a realized first reply $y$ choose $i$ with $y\in C_i$. Throughout this fiber the block $G_i$ equals the same $g_{t(Q)}$. Since $y\in O_{t(Q)}$, every joint fiber lies in one member of $\U$. The coordinate count is
+\[
+ d+(d+1)h=(d+1)(h+1)-1=\D.\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{main}, upper estimate]
+Take $X=K$. For every $a>e^{\ad}_{\bu}(S,K)$ some policy has worst-case error strictly below $a$. Apply Theorem \ref{cover} to the inverse images under $S$ of the open balls of radius $a$ in $Y$. Choose one corresponding center at each fixed reply. The worst-case error is at most $a$. Taking the infimum over $a$ proves the assertion. This argument uses open balls before passing to the infimum.
+\end{proof}
+
+\newpage
+\section{Sharpness and separation}
+\begin{lemma}[Selection]\label{choice}
+Given $\D+1$ continuous real scores, a policy with schedule $\bu$ can identify a maximizing index.
+\end{lemma}
+\begin{proof}
+Divide the list into $d_1+1$ equal groups and measure the maxima of the first $d_1$ groups minus the maximum of the last group, one difference per group. These are continuous measurements. Appending a zero to their values gives all group maxima up to a common offset. Select a maximizing group, resolving ties by the least index, and repeat inside it. Each retained group contains a global maximizer. The product formula leaves a single label after the last round.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{main}, sharpness]
+Put $m=\D\ge1$ and take $S$ to be the identity from the unit sphere of $\R^m$ into Euclidean $\R^m$. Take the $m+1$ unit vertices $v_i$ of a centered regular simplex. For example, project the standard basis vectors in $\R^{m+1}$ to the coordinate-sum-zero hyperplane and normalize them. Distinct vertices have inner product $-1/m$. The facet opposite $v_i$ has equation $\langle x,v_i\rangle=-1/m$, so the simplex contains the ball of radius $1/m$ about zero. Consequently $\max_i\langle x,v_i\rangle\ge1/m$ for every unit vector $x$. Apply Lemma \ref{choice} to these scores and output $v_i/m$ at a winning label. Then
+\[
+ \|x-v_i/m\|_2^2=1+m^{-2}-2\langle x,v_i\rangle/m\le1-m^{-2}.
+\]
+This also holds for $m=1$. Conversely, any continuous map of this sphere to $\R^k$ for $k<m$ takes equal values at some opposite pair by Borsuk--Ulam. For any common output at least one error is at least one by the triangle inequality. Hence no such $k$ suffices universally. The empty schedule needs no observations.
+\end{proof}
+
+For a compact symmetric subset $K$ of a real normed space with $0\notin K$, let $\gamma(K)$ be the least $m$ admitting a continuous odd map $K\to\R^m$ with no zero. Such a finite $m$ exists by compactness, using the odd functions $x\mapsto\|x+p\|-\|x-p\|$ for $p\in K$.
+
+\begin{corollary}\label{sep}
+A policy separates every pair $x,-x$ in $K$ precisely when $\gamma(K)\le\D$. On the unit sphere of an $m$-dimensional real normed space this condition is $m\le\D$.
+\end{corollary}
+\begin{proof}
+A realized transcript determines a compact fiber, since the maps along that fixed history are continuous. If the fiber contains no opposite pair, its distance to its negative is positive. It therefore has a relatively open neighborhood containing no opposite pair. Apply Theorem \ref{cover} on $K$ to all these neighborhoods. For the resulting fixed map $F$, the difference $F(x)-F(-x)$ is odd and nonzero.
+
+Conversely, pad the coordinates of an odd witness with zeros to $\D+1$ scores, including at least one zero. Apply Lemma \ref{choice}. Equal transcripts at opposite inputs would select the same index, simultaneously maximizing and minimizing all scores at $x$. All would equal zero, which is impossible. The sphere assertion follows from Borsuk--Ulam and linear coordinates. If ambient queries are required, extend the witness coordinates by Tietze before applying the selection lemma.
+\end{proof}
+
+\newpage
+\section{Compact operators and the round budget}
+\begin{corollary}\label{operator}
+For a compact linear operator $S:X\to Y$ between real Banach spaces, the upper estimate of Theorem \ref{main} holds on the closed unit ball $B_X$, with queries continuous on $X$.
+\end{corollary}
+\begin{proof}
+Fix $\eta>0$. Total boundedness gives $x_1,\ldots,x_q\in B_X$ such that the open $\eta$-balls centered at $Sx_j$ cover $S(B_X)$. For $x\in B_X$ put
+\[
+ w_j(x)=\max\{0,\eta-\|Sx-Sx_j\|\},\qquad
+ P(x)=\frac{\sum_j w_j(x)x_j}{\sum_j w_j(x)}.
+\]
+The denominator is positive. The range is contained in the compact convex hull $K$ of the $x_j$ in $B_X$. Linearity and the triangle inequality give $\|Sx-SP(x)\|<\eta$. Restricting a policy to $K$ cannot increase its error. Apply Theorem \ref{main} on $K$, and precompose the fixed queries by $P$ and the radial retraction $x\mapsto x/\max(1,\|x\|)$. The extra error in passing from $S(P(x))$ to $S(x)$ is at most $\eta$. Let $\eta$ decrease to zero.
+\end{proof}
+In particular the scalar schedule gives $e^{\fix}_{2^n-1}\le e^{\ad}_{(1,\ldots,1)}$ for compact operators. This is the comparison in Remark 9 of \cite{U} with constant one under compactness. For general bounded operators the finite nets in this argument can fail.
+
+\subsection*{Optimal allocation}
+With $N$ readings and $1\le r\le N$ rounds, write $N=qr+s$ with $0\le s<r$. Among schedules the largest universal index is
+\[
+ D^*(N,r)=(q+1)^{r-s}(q+2)^s-1.
+\]
+Indeed, if $a\ge b+2$, replacing $a,b$ by $a-1,b+1$ increases their contribution to the product by $a-b-1$. A maximizing schedule exists and hence differs by at most one between any two batches. All such schedules have the same product. In particular,
+\[
+ r\log(1+\lfloor N/r\rfloor)\le\log(1+D^*)\le r\log(1+N/r),
+\]
+where the second inequality follows from the arithmetic--geometric mean inequality. The index has order $N^r$ for fixed $r$, grows as $\exp(\Theta(\sqrt N\log N))$ for $r=\lfloor\sqrt N\rfloor$, and reaches $2^N-1$ with full feedback. For example, the table lists every possible round budget for six readings.
+\begin{center}
+\begin{tabular}{ccl}
+\hline
+Rounds & One balanced schedule & Sharp index\\
+\hline
+1 & $(6)$ & 6\\
+2 & $(3,3)$ & 15\\
+3 & $(2,2,2)$ & 26\\
+4 & $(2,2,1,1)$ & 35\\
+5 & $(2,1,1,1,1)$ & 47\\
+6 & $(1,1,1,1,1,1)$ & 63\\
+\hline
+\end{tabular}
+\end{center}
+This optimizes the worst-case index. The best schedule for a specified operator can depend on that operator.
+
+\newpage
+\section{Relation to previous work}
+The product of dimensions has an important antecedent. Gromov \cite[Section H]{G} and Balitskiy and Berdnikov \cite[Theorems 2.1--2.2]{BB} study the Urysohn width of fibers. With a first target of covering dimension $d$ and fiber width index $h$, the same index $(d+1)(h+1)-1$ occurs. In that setting one may map into a general complex of the prescribed dimension. A complex of dimension $D$ need not embed into $\R^D$. An estimate on fiber diameters also need not supply centers at the same error in an arbitrary target metric space. Theorem \ref{cover} uses real-coordinate continuations and preserves membership in the original open sets. In particular it produces $D$ real coordinates and avoids a factor of two from replacing radii by diameters.
+
+For the scalar schedule the obstruction to separating opposite points is due to Ullrich \cite{U}. His proof reuses one family of measurements on disjoint slabs of the same parity. The present construction uses translated grids in every batch and glues the actual continuation maps. The scalar selection argument appears in \cite{P}. Binary selection is also implicit in the entropy bound of Krieg, Novak, Plaskota and Ullrich \cite[Theorem 3]{KNPU}. Our emphasis is the comparison for prescribed batches with an arbitrary continuous target, together with a sharp index. Neither the product pattern nor the principle of selection by continuous tests is claimed as new.
+
+\subsection*{Scope and assistance}
+The companion repository specifies the Lean statements and their correspondence with this text. Earlier computational experiments with Nested Evo-QFON motivated the question. The geometric argument does not depend on those experiments. OpenAI ChatGPT and Codex provided substantial assistance with proof development, literature searches, drafting, formalization and tests. The manuscript is a research preprint. No external review or endorsement is implied.
+
+\begin{thebibliography}{9}\small
+\bibitem{BB} A. Balitskiy and A. Berdnikov, \emph{Waist of maps measured via Urysohn width}, arXiv:2009.04558.
+\bibitem{G} M. Gromov, \emph{Width and related invariants of Riemannian manifolds}, Ast\'erisque 163--164 (1988), 93--109.
+\bibitem{KNU} D. Krieg, E. Novak and M. Ullrich, \emph{How many continuous measurements are needed to learn a vector?}, doi:10.1090/proc/17901.
+\bibitem{KNPU} D. Krieg, E. Novak, L. Plaskota and M. Ullrich, \emph{Noisy nonlinear information and entropy numbers}, arXiv:2510.23213, doi:10.1007/s00041-026-10249-z.
+\bibitem{P} A. Poznanski, \emph{The exact number of adaptive continuous measurements for antipodal separation}, research note, github.com/atp89/antipodal-threshold (2026).
+\bibitem{U} M. Ullrich, \emph{A Borsuk--Ulam theorem for adaptive continuous measurements}, arXiv:2610.33781v1 (2026), Theorem 1 and Remarks 6 and 9.
+\end{thebibliography}
+\end{document}

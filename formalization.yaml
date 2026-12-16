@@ -1,0 +1,118 @@
+version: "v0.4"
+project:
+  name: "Sharp bounds for adaptive continuous measurements with limited feedback rounds"
+  description: >-
+    On a compact subset of a metric space, a policy with prescribed batches
+    of continuous scalar measurements can be replaced, for every open objective,
+    by a fixed continuous real encoder using the product of the augmented batch
+    sizes minus one coordinates. An explicit sphere witness shows that fewer
+    fixed coordinates cannot match adaptive recovery uniformly.
+  authors: ["Amos Poznanski"]
+  responsible_maintainers: ["Amos Poznanski"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.FA", "math.NA"]
+  msc2020: ["65Y20", "41A46", "55M20"]
+sources:
+  - title: "Sharp bounds for adaptive continuous measurements with limited feedback rounds"
+    authors: ["Amos Poznanski"]
+    type: "original-proof"
+    location: "Batches.tex, Theorems 1 and 2, Lemma 3"
+    relationship: "other"
+    note: "The linked manuscript presents the argument. Priority for the underlying product pattern is not claimed."
+  - title: "A Borsuk-Ulam theorem for adaptive continuous measurements"
+    authors: ["Mario Ullrich"]
+    id: "arXiv:2610.33781"
+    type: "paper"
+    location: "Theorem 1 and Remarks 6 and 9"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "The unrestricted question from Remark 9 remains open in this work."
+  - title: "Lean-ContMeasurements"
+    authors: ["Mario Ullrich"]
+    id: "https://github.com/mario-ullrich/Lean-ContMeasurements/tree/d56282b3a994a2564cb509203e277fba822cfd89"
+    type: "software"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    license: "Apache-2.0"
+    note: "Three unmodified modules provide Borsuk-Ulam on the sphere."
+  - title: "Waist of maps measured via Urysohn width"
+    authors: ["Alexey Balitskiy", "Aleksandr Berdnikov"]
+    id: "arXiv:2009.04558"
+    type: "paper"
+    location: "Theorems 2.1 and 2.2"
+    relationship: "background"
+    note: "Gromov's product bound for Urysohn width has the same dimension count for a different target class."
+  - title: "The exact number of adaptive continuous measurements for antipodal separation"
+    authors: ["Amos Poznanski"]
+    id: "https://github.com/atp89/antipodal-threshold"
+    type: "paper"
+    relationship: "background"
+    note: "The earlier binary comparison construction motivates the selection rule. No dependency on that solution."
+related_formalizations:
+  - id: "PALOMAR-2026-11-27-000012"
+    relationship: "builds-on"
+    note: "Three modules supply the Borsuk-Ulam theorem, used only in the sharpness lower bound."
+status:
+  scope: >-
+    The five named results in Solution.lean cover the fixed-encoder theorem, its recovery
+    application at strict tolerance, the product formula, the comparison tournament
+    and a sphere witness for sharpness. Other corollaries in the manuscript are informal.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI GPT-6"]
+      framework: "OpenAI ChatGPT and Codex"
+      tool_setup: "AI-assisted research, proofs, Lean diagnostics, exact arithmetic tests, literature search and manuscript preparation."
+      prompting_notes: >-
+        The human maintainer directed the research, requested verification and authorized
+        publication. The agent produced the arguments, formalization, tests and paper.
+        Earlier Nested Evo-QFON experiments motivated the question.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+    - method: "agent"
+      models: ["Claude Opus 5", "Claude Fable 5.1"]
+      framework: "Claude Code"
+      tool_setup: "Upstream work only, according to the upstream metadata."
+  spend_usd: "subscription-based"
+  notes: "AI assistance was extensive. No outside endorsement is implied."
+fidelity:
+  divergences: >-
+    Wins quantifies recursively over each reply. The formal recovery theorem is
+    the strict-tolerance formulation. Passing to infima is explained in the paper.
+    Sharpness uses positive spanning vectors and compactness in Lean and a regular
+    simplex in the manuscript. Both give a strict gap below one. The explicit simplex
+    radius, intrinsic genus, compact-operator corollary and optimal scheduling are
+    paper arguments.
+review:
+  status: "agent-reviewed"
+  reviewers: []
+  notes: "Internal adversarial review only. No human peer review is claimed."
+alignment:
+  namespace: "Batch"
+  statements:
+    - source: "Batches.tex, Theorem 1, index"
+      lean: "Batch.slots_eq"
+      module: "Solution"
+      status: "proved"
+    - source: "Batches.tex, Theorem 2"
+      lean: "Batch.compact_comparison"
+      module: "Solution"
+      status: "proved"
+    - source: "Batches.tex, Theorem 1, upper comparison at strict tolerance"
+      lean: "Batch.recovery"
+      module: "Solution"
+      status: "proved"
+    - source: "Batches.tex, Lemma 3, positive certificates"
+      lean: "Batch.tournament"
+      module: "Solution"
+      status: "proved"
+    - source: "Batches.tex, Theorem 1, sharpness"
+      lean: "Batch.sharp"
+      module: "Solution"
+      status: "proved"
+acknowledgements: "Mario Ullrich's Lean-ContMeasurements and Mathlib provide formal foundations."

@@ -1,0 +1,20 @@
+name = "batchedmeasurements"
+defaultTargets = ["Solution"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+version = "git#v4.36.0"
+
+[[lean_lib]]
+name = "BasicResults"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Challenge"

@@ -1,0 +1,10 @@
+{
+  "schedules": 1048575,
+  "signed_score_cases": 62824,
+  "grid_wall_points": 259384,
+  "controls": [
+    "missing zero padding permits collision",
+    "all scores zero permit collision",
+    "d shifted grids can all miss a point"
+  ]
+}
